@@ -6,6 +6,9 @@ internal static class EntityValidation
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException($"Заполните поле «{field}».");
-        return value.Trim();
+        string trimmed = value.Trim();
+        if (trimmed.Length > 255)
+            throw new ArgumentException($"Поле «{field}» должно содержать не более 255 символов.");
+        return trimmed;
     }
 }

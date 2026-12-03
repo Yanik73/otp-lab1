@@ -430,3 +430,7 @@ FodyWeavers.xsd
 *.dll
 *.pdb
 *.bin
+
+# Local database settings and Serilog output
+appsettings.Local.json
+Logs/

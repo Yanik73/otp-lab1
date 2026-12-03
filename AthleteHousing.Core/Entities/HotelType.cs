@@ -1,10 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AthleteHousing.Core.Entities;
 
 public sealed class HotelType
 {
-    private HotelType() { }
+    internal HotelType() { }
 
+    [Key]
     public Guid Id { get; private set; }
+    [Required]
+    [MaxLength(255)]
     public string Name { get; private set; } = string.Empty;
 
     public static HotelType CreateEntity(string name, Guid? id = null) =>

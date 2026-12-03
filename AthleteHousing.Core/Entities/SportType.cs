@@ -1,10 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AthleteHousing.Core.Entities;
 
 public sealed class SportType
 {
-    private SportType() { }
+    internal SportType() { }
 
+    [Key]
     public Guid Id { get; private set; }
+    [Required]
+    [MaxLength(255)]
     public string Name { get; private set; } = string.Empty;
 
     public static SportType CreateEntity(string name, Guid? id = null) =>

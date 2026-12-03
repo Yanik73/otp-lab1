@@ -9,6 +9,16 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../AthleteHousing.Core/AthleteHousing.Core.csproj" />
+    <ProjectReference Include="../AthleteHousing.Data/AthleteHousing.Data.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.34">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="8.0.4" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
     <PackageReference Include="Unity.Container" Version="5.11.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
