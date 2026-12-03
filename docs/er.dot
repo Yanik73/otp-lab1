@@ -1,0 +1,66 @@
+digraph AthleteHousing {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.25, nodesep=0.5, ranksep=0.8]
+  node [shape=plain, fontname="DejaVu Sans", fontsize=12]
+  edge [fontname="DejaVu Sans", fontsize=10, color="#475569", arrowsize=0.8, dir=both,
+        arrowtail=teetee, arrowhead=crowodot]
+
+  SportType [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dbeafe"><B>Вид спорта · SportType</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="id">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT">Название</TD></TR>
+    </TABLE>
+  >]
+  Athlete [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dbeafe"><B>Спортсмен · Athlete</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="id">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT">ФИО</TD></TR>
+      <TR><TD ALIGN="LEFT">Классификация</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="sport">FK · ID вида спорта</TD></TR>
+    </TABLE>
+  >]
+  HotelType [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dbeafe"><B>Тип гостиницы · HotelType</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="id">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT">Название</TD></TR>
+    </TABLE>
+  >]
+  Hotel [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dbeafe"><B>Гостиница · Hotel</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="id">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT">Название</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="type">FK · ID типа гостиницы</TD></TR>
+      <TR><TD ALIGN="LEFT"><I>Общее число мест (расчёт)</I></TD></TR>
+    </TABLE>
+  >]
+  Room [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dbeafe"><B>Номер · Room</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="id">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="hotel">FK · ID гостиницы</TD></TR>
+      <TR><TD ALIGN="LEFT">Номер комнаты</TD></TR>
+      <TR><TD ALIGN="LEFT">Тип · RoomType (1, 2 или 3 места)</TD></TR>
+    </TABLE>
+  >]
+  Placement [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#94a3b8">
+      <TR><TD BGCOLOR="#dcfce7"><B>Размещение · Placement</B></TD></TR>
+      <TR><TD ALIGN="LEFT">PK · ID</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="athlete">FK · ID спортсмена</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="room">FK · ID номера</TD></TR>
+      <TR><TD ALIGN="LEFT">Дата заезда</TD></TR>
+      <TR><TD ALIGN="LEFT">Дата выезда</TD></TR>
+    </TABLE>
+  >]
+
+  { rank=same; SportType; HotelType; }
+  { rank=same; Athlete; Hotel; }
+  SportType:id:e -> Athlete:sport:w [label="1 : 0..*"]
+  HotelType:id:e -> Hotel:type:w [label="1 : 0..*"]
+  Hotel:id:e -> Room:hotel:w [label="1 : 0..*"]
+  Athlete:id:e -> Placement:athlete:w [label="1 : 0..*", minlen=2]
+  Room:id:e -> Placement:room:w [label="1 : 0..*"]
+}
