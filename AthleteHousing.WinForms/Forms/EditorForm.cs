@@ -74,12 +74,15 @@ internal abstract class EditorForm : Form
         _fields.Controls.Add(input, 1, row);
     }
 
+    protected virtual bool ConfirmSave() => true;
     protected abstract void Save();
 
     private void SaveAndClose()
     {
         try
         {
+            if (!ConfirmSave())
+                return;
             Save();
             DialogResult = DialogResult.OK;
         }

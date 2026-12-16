@@ -3,7 +3,9 @@ namespace AthleteHousing.WinForms.Forms;
 internal sealed class MainForm : Form
 {
     public MainForm(Func<AthleteListForm> athletes, Func<SportTypeListForm> sports,
-        Func<HotelListForm> hotels, Func<PlacementListForm> placements)
+        Func<HotelListForm> hotels, Func<PlacementListForm> placements,
+        Func<CatalogReportForm> catalogReport, Func<MovementReportForm> movements,
+        Func<OccupancyReportForm> occupancy)
     {
         Text = "Учёт размещений спортсменов";
         StartPosition = FormStartPosition.CenterScreen;
@@ -20,8 +22,13 @@ internal sealed class MainForm : Form
         var operations = new ToolStripMenuItem("Операции");
         operations.DropDownItems.Add("Размещения", null, (_, _) => Open(placements));
 
+        var reports = new ToolStripMenuItem("Отчёты");
+        reports.DropDownItems.Add("Справочники в Word…", null, (_, _) => Open(catalogReport));
+        reports.DropDownItems.Add("Заезды и выезды в Excel…", null, (_, _) => Open(movements));
+        reports.DropDownItems.Add("Проживание на дату в PDF…", null, (_, _) => Open(occupancy));
+
         var menu = new MenuStrip();
-        menu.Items.AddRange([catalogs, operations, new ToolStripMenuItem("Отчёты")]);
+        menu.Items.AddRange([catalogs, operations, reports]);
         MainMenuStrip = menu;
 
         var title = new Label
