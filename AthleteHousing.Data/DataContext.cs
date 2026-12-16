@@ -16,6 +16,9 @@ public sealed class DataContext(string connectionString) : DbContext
     public DbSet<Room> Rooms => Set<Room>();
     public DbSet<Placement> Placements => Set<Placement>();
 
+    public DbSet<CheckInOperation> CheckIns => Set<CheckInOperation>();
+    public DbSet<CheckOutOperation> CheckOuts => Set<CheckOutOperation>();
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
         optionsBuilder.UseNpgsql(connectionString);
 
@@ -36,6 +39,9 @@ public sealed class DataContext(string connectionString) : DbContext
         modelBuilder.Entity<Room>().HasIndex(room => new { room.HotelId, room.Number }).IsUnique();
         modelBuilder.Entity<Room>().ToTable(table =>
             table.HasCheckConstraint("CK_Rooms_Type", "\"Type\" IN (1, 2, 3)"));
+
+        modelBuilder.Entity<CheckInOperation>().HasNoKey().ToView("CheckIns");
+        modelBuilder.Entity<CheckOutOperation>().HasNoKey().ToView("CheckOuts");
 
         // Placement is the association between athletes and rooms and carries the stay dates.
         modelBuilder.Entity<Placement>()

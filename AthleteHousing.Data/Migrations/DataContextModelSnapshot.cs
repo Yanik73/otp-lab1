@@ -167,6 +167,38 @@ namespace AthleteHousing.Data.Migrations
                     b.ToTable("SportTypes");
                 });
 
+            modelBuilder.Entity("AthleteHousing.Data.CheckInOperation", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("PlacementId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RoomId")
+                        .HasColumnType("uuid");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("CheckIns", (string)null);
+                });
+
+            modelBuilder.Entity("AthleteHousing.Data.CheckOutOperation", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("PlacementId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RoomId")
+                        .HasColumnType("uuid");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("CheckOuts", (string)null);
+                });
+
             modelBuilder.Entity("AthleteHousing.Core.Entities.Athlete", b =>
                 {
                     b.HasOne("AthleteHousing.Core.Entities.SportType", "SportType")

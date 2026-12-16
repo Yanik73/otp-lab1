@@ -31,3 +31,8 @@ public sealed class PlacementRepositoryStub : IPlacementRepository
     public void Add(Placement placement) =>
         throw new InvalidOperationException("Журнал размещений подключён в режиме заглушки.");
 }
+
+public sealed class MovementRepositoryStub : IMovementRepository
+{
+    public IReadOnlyList<RoomMovement> GetForPeriod(DateOnly start, DateOnly end) => [];
+}
