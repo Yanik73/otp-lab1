@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="../AthleteHousing.Core/AthleteHousing.Core.csproj" />
     <ProjectReference Include="../AthleteHousing.Data/AthleteHousing.Data.csproj" />
+    <ProjectReference Include="../AthleteHousing.Reports/AthleteHousing.Reports.csproj" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.34">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

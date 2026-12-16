@@ -3,6 +3,7 @@ using AthleteHousing.Core.Repositories.Implementations;
 using AthleteHousing.Core.Services;
 using AthleteHousing.Data;
 using AthleteHousing.Data.Repositories;
+using AthleteHousing.Reports;
 using AthleteHousing.WinForms.Forms;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -73,6 +74,7 @@ internal static class Program
             container.RegisterType<IHotelTypeRepository, HotelTypeRepositoryStub>();
             container.RegisterType<IRoomRepository, RoomRepositoryStub>();
             container.RegisterType<IPlacementRepository, PlacementRepositoryStub>();
+            container.RegisterType<IMovementRepository, MovementRepositoryStub>();
         }
         else
         {
@@ -84,10 +86,17 @@ internal static class Program
             container.RegisterType<IHotelTypeRepository, HotelTypeRepository>();
             container.RegisterType<IRoomRepository, RoomRepository>();
             container.RegisterType<IPlacementRepository, PlacementRepository>();
+            container.RegisterType<IMovementRepository, MovementRepository>();
         }
 
         container.RegisterType<HotelOccupancy>();
+        container.RegisterType<CatalogReport>();
+        container.RegisterType<MovementReport>();
+        container.RegisterType<OccupancyReport>();
         container.RegisterType<MainForm>();
+        RegisterForm<CatalogReportForm>(container);
+        RegisterForm<MovementReportForm>(container);
+        RegisterForm<OccupancyReportForm>(container);
         RegisterForm<AthleteListForm>(container);
         RegisterForm<SportTypeListForm>(container);
         RegisterForm<HotelListForm>(container);
